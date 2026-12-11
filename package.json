@@ -1,0 +1,9 @@
+{
+  "name": "ltc-group-d-eval-activity-pipeline",
+  "version": "1.0.0",
+  "description": "Capstone D組：T4 評鑑知識庫 ＋ T2 分級活動教案與紀錄整合管線",
+  "type": "module",
+  "scripts": {
+    "demo": "node scripts/runDemo.js"
+  }
+}
