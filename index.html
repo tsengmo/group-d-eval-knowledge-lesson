@@ -112,6 +112,14 @@ body{margin:0!important;font-family:"Noto Sans TC","PingFang TC","Microsoft Jhen
   .app-main .badge{font-size:22px}
 }
 </style>
+<style>/* desktop-v2: table/section cards span full width */
+@media (min-width:1024px){
+  .app-main>.card:has(table),.app-main>.panel:has(table),
+  .app-main>h2+.card,.app-main>h2+.panel{grid-column:1/-1}
+  .app-main:has(>.card table)>.card,.app-main:has(>.panel table)>.panel{grid-column:1/-1}
+}
+.app-main .card:has(table),.app-main .panel:has(table){overflow-x:auto}
+</style>
 </head>
 <body>
 <header class="app-header"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="11" cy="24" r="5"/><circle cx="37" cy="11" r="5"/><circle cx="37" cy="37" r="5"/><path d="M16 24h9l7-9M16 24h9l7 9"/></svg></div><div class="app-titles"><div class="app-name">D組 T4＋T2 評鑑知識庫與活動教案整合管線</div><div class="app-sub">115 智慧雨林人才培育計畫 · D組</div></div><span class="app-badge">瀏覽器版 · 離線可用</span></header>
