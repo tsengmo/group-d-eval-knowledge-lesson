@@ -68,37 +68,54 @@ body{margin:0!important;font-family:"Noto Sans TC","PingFang TC","Microsoft Jhen
 .app-main button{width:100%;margin-bottom:8px}
 }
 </style>
+<style id="inner-icons">
+/* ---- 儀表板內部圖示（inline SVG，離線可用，僅外觀） ---- */
+.ii{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:9px;background:var(--accent-soft,#eef2ff);color:var(--accent,#334155);margin-right:9px;vertical-align:-9px}
+.ii svg{width:19px;height:19px;display:block}
+.app-main h1 .ii,.app-main h2 .ii{width:34px;height:34px;border-radius:10px;vertical-align:-10px}
+.app-main h1 .ii svg,.app-main h2 .ii svg{width:21px;height:21px}
+.app-main h3 .ii{width:28px;height:28px;vertical-align:-8px}
+.app-main button .ii{width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.2);color:#fff;margin-right:7px;vertical-align:-7px}
+.app-main button .ii svg{width:16px;height:16px}
+.app-main label .ii{width:24px;height:24px;border-radius:7px;margin-right:6px;vertical-align:-7px}
+.app-main label .ii svg{width:15px;height:15px}
+.app-main .stat .ii,.app-main .count .ii{width:32px;height:32px;margin:0 0 6px}
+.app-main .info .ii,.app-main .note .ii{width:26px;height:26px;vertical-align:-8px}
+.app-main .info>div{margin:2px 0}
+.app-main .sub .ii{width:26px;height:26px}
+@media (max-width:640px){.ii{width:27px;height:27px}.app-main h1 .ii,.app-main h2 .ii{width:30px;height:30px}}
+</style>
 </head>
 <body>
 <header class="app-header"><div class="app-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="11" cy="24" r="5"/><circle cx="37" cy="11" r="5"/><circle cx="37" cy="37" r="5"/><path d="M16 24h9l7-9M16 24h9l7 9"/></svg></div><div class="app-titles"><div class="app-name">D組 T4＋T2 評鑑知識庫與活動教案整合管線</div><div class="app-sub">115 智慧雨林人才培育計畫 · D組</div></div><span class="app-badge">瀏覽器版 · 離線可用</span></header>
 <main class="app-main">
-<h1>D組：T4＋T2 評鑑知識庫與活動教案整合管線（瀏覽器版）</h1>
+<h1><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>D組：T4＋T2 評鑑知識庫與活動教案整合管線（瀏覽器版）</h1>
 <p>輸入團體活動資訊，自動生成分級教案草稿、評鑑指標標註（B5／B7／B2）活動紀錄草稿與評估到期提醒。邏輯與 <code>src/dGroupPipeline.js</code> 相同，瀏覽器內直接執行，不需安裝 Node.js。</p>
 <div class="warn">⚠️ 產出為 AI 草擬（DRAFT），須由社工／業務負責人審閱確認後方可實施或歸檔。活動前請確認吞嚥與輪椅煞車安全。</div>
 
-<h2>輸入</h2>
-<label>活動日期 <input id="date" type="date" value="2026-12-09"></label>
-<label>活動主題 <input id="topic" type="text" value="冬季手作芳香包與懷舊分享"></label>
-<label>分級
+<h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span>輸入</h2>
+<label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>活動日期 <input id="date" type="date" value="2026-12-09"></label>
+<label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h13a1 1 0 0 1 1 1v17H6a2 2 0 0 1-2-2z"/><path d="M4 19a2 2 0 0 1 2-2h13M9 7h6"/></svg></span>活動主題 <input id="topic" type="text" value="冬季手作芳香包與懷舊分享"></label>
+<label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></svg></span>分級
   <select id="level">
     <option>初級</option>
     <option selected>進階</option>
     <option>高階</option>
   </select>
 </label>
-<label>參與者 <span class="hint">每行一位，格式：個案編號,參與度,備註（例：Case_A01,高,手部精細動作穩定，主動協助同儕）</span>
+<label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>參與者 <span class="hint">每行一位，格式：個案編號,參與度,備註（例：Case_A01,高,手部精細動作穩定，主動協助同儕）</span>
   <textarea id="participants">Case_A01,高,手部精細動作穩定，主動協助同儕
 Case_B03,中,經口頭引導可完成裝袋，情緒愉悅</textarea>
 </label>
-<label>評估到期日 <span class="hint">每行一筆，格式：個案編號,評估類型,到期日 YYYY-MM-DD（例：Case_A01,三個月定期複評,2026-12-17）</span>
+<label><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span>評估到期日 <span class="hint">每行一筆，格式：個案編號,評估類型,到期日 YYYY-MM-DD（例：Case_A01,三個月定期複評,2026-12-17）</span>
   <textarea id="deadlines">Case_A01,三個月定期複評,2026-12-17
 Case_B03,半年照顧計畫檢討,2027-02-10</textarea>
 </label>
-<button class="primary" id="runBtn">執行整合管線</button>
-<button id="demoBtn" type="button">載入範例資料</button>
-<button id="downloadBtn" type="button" disabled>下載 JSON 報告</button>
+<button class="primary" id="runBtn"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>執行整合管線</button>
+<button id="demoBtn" type="button"><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span>載入範例資料</button>
+<button id="downloadBtn" type="button" disabled><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span>下載 JSON 報告</button>
 
-<h2>輸出</h2>
+<h2><span class="ii" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></span>輸出</h2>
 <div id="output"><p class="hint">尚未執行。按下「執行整合管線」後結果會顯示於此。</p></div>
 
 </main>
