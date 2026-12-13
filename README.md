@@ -13,7 +13,7 @@
 | `package.json` | 專案設定（Node.js ESM、零相依套件），提供 `npm run demo` 指令 |
 | `data/exports/2026-12-09_D組T4+T2整合報告.json` | 範例執行產出的整合報告 |
 | `index.html` | 瀏覽器版：不需安裝 Node.js，直接用瀏覽器開啟即可使用相同邏輯 |
-| `docs/程式及步驟.docx` | 程式與操作步驟說明文件 |
+| `docs/程式及步驟.md` | 程式與操作步驟說明文件 |
 
 ## 使用方式 / 安裝步驟
 
