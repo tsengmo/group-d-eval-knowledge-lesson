@@ -51,3 +51,7 @@
 - 活動實施前須確認吞嚥與輪椅煞車安全。
 - 範例中的個案編號（如 `Case_A01`）僅為示意代號，不含真實個人資料。
 
+## 展示與下載
+
+- 線上展示（GitHub Pages）：https://tsengmo.github.io/group-d-eval-knowledge-lesson/
+- 下載最新版（APK／EXE）：https://github.com/tsengmo/group-d-eval-knowledge-lesson/releases/latest
